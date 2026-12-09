@@ -1,0 +1,7 @@
+id = "tokyo-night-theme"
+name = "Tokyo Night Theme"
+version = "1.0.0"
+schema_version = 1
+authors = ["Dallas Gere"]
+description = "Tokyo Night for Zed (unbordered and bordered) in a single file, matching Tokyo Night Custom for VS Code: muted git colors, clean file selection, and a white cursor."
+repository = "https://github.com/dallasgere/tokyo-night-theme"
