@@ -311,8 +311,8 @@ def build_style(bordered):
         "version_control.renamed": g_mod,
         "version_control.conflict": GIT["conflict"],
         "version_control.ignored": GIT["ignored"],
-        "version_control.word_added": "#9ece6a2c",
-        "version_control.word_deleted": "#f7768e2c",
+        "version_control.word_added": "#9ece6a1c",
+        "version_control.word_deleted": "#f7768e1e",
         "players": [
             {"cursor": "#ffffff", "background": pal["blue"], "selection": selection},
             {"cursor": pal["magenta"], "background": pal["magenta"], "selection": pal["magenta"] + "3d"},
