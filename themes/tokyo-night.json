@@ -250,7 +250,7 @@
             "font_weight": 700
           },
           "enum": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -520,7 +520,7 @@
             "font_weight": 700
           },
           "type": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -530,17 +530,17 @@
             "font_weight": 400
           },
           "type.class": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
           "type.interface": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
           "type.parameter": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -819,7 +819,7 @@
             "font_weight": 700
           },
           "enum": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -1089,7 +1089,7 @@
             "font_weight": 700
           },
           "type": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -1099,17 +1099,17 @@
             "font_weight": 400
           },
           "type.class": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
           "type.interface": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },
           "type.parameter": {
-            "color": "#0db9d7",
+            "color": "#c0caf5",
             "font_style": "normal",
             "font_weight": 400
           },

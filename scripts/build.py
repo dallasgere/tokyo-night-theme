@@ -39,7 +39,7 @@ PAL = {
     "sky": "#89ddff",           # operators, punctuation, escapes
     "bracket": "#9abdf5",       # block punctuation
     "teal": "#73daca",          # object keys, links, preprocessor
-    "aqua": "#0db9d7",          # types, classes, support types, imports
+    "aqua": "#0db9d7",          # classes, support types
     "aqua_lib": "#2ac3de",      # default-library builtins
     "regex": "#b4f9f8",
     "green": "#9ece6a",         # strings
@@ -132,12 +132,12 @@ def build_syntax():
             "function", "function.definition", "function.method", "function.call",
             "function.method.call", "function.special", "property.json_key",
         )),
-        # Aqua: class / interface / type / enum names (folke tokyonight: types share the import blue),
-        # primitive types, support functions, namespaces
-        (tok(p["aqua"]), (
+        # White: class / interface / type names (entity.name -> #c0caf5)
+        (tok(p["white"]), (
             "type", "type.class", "type.interface", "type.parameter", "enum",
-            "type.builtin", "function.builtin", "namespace",
         )),
+        # Aqua: primitive types, support functions, namespaces (support.type, support.function, entity.name.namespace)
+        (tok(p["aqua"]), ("type.builtin", "function.builtin", "namespace")),
         # Sky: operators & punctuation (incl. TS type annotation `:` and `|`)
         (tok(p["sky"]), (
             "operator", "punctuation", "punctuation.delimiter", "punctuation.markup",
