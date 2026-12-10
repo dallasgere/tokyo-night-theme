@@ -44,7 +44,7 @@ PAL = {
     "regex": "#b4f9f8",
     "green": "#9ece6a",         # strings
     "orange": "#ff9e64",        # numbers, booleans, constants
-    "yellow": "#e0af68",        # warnings
+    "yellow": "#e0af68",        # parameters, warnings
     "magenta": "#bb9af7",       # keywords
     "purple": "#9d7cd8",        # storage modifiers
     "red": "#f7768e",           # tags, `this`
@@ -148,8 +148,10 @@ def build_syntax():
         (tok(p["teal"]), ("link_text", "link_uri", "preproc", "keyword.directive")),
         # Red: tags, `this` / `self`
         (tok(p["red"]), ("tag", "tag.doctype", "variable.special", "diff.minus")),
-        # White: variables & parameters (all locals read the same), embedded
-        (tok(p["white"]), ("variable", "variable.parameter", "embedded", "primary")),
+        # Yellow: parameters
+        (tok(p["yellow"]), ("variable.parameter",)),
+        # White: variables, namespaces, embedded
+        (tok(p["white"]), ("variable", "embedded", "primary")),
         (tok(p["white"], "italic"), ("emphasis",)),
         (tok(p["white"], "normal", 700), ("emphasis.strong",)),
         (tok(p["sky"], "normal", 700), ("title",)),
