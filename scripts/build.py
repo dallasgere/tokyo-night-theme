@@ -90,7 +90,8 @@ BASE = {
     "wrap_active": "#4f546f",
     "indent": "#313242",
     "indent_active": "#4f546f",
-    "panel_indent": "#373747",
+    "panel_indent": "#2b2b3b",         # explorer guides stay minimal
+    "panel_indent_active": "#363b54",
     "subheader": "#2e303f",
 }
 
@@ -241,8 +242,8 @@ def build_style(bordered):
         "panel.background": shell_bg,
         "panel.focused_border": TRANSPARENT,
         "panel.indent_guide": base["panel_indent"],
-        "panel.indent_guide_active": base["indent_active"],
-        "panel.indent_guide_hover": base["indent_active"],
+        "panel.indent_guide_active": base["panel_indent_active"],
+        "panel.indent_guide_hover": base["panel_indent_active"],
         "pane.focused_border": TRANSPARENT,
         "pane_group.border": border,
         "scrollbar.thumb.background": "#868bc420",
