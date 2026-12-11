@@ -1,6 +1,6 @@
 # Tokyo Night Theme
 
-[Zed](https://zed.dev) port of my Tokyo Night Custom theme for VS Code ([tokyo-night-custom-theme](https://github.com/dallasgere/tokyo-night-custom-theme)), in **Unbordered** and **Bordered** variants packaged in a single `themes/tokyo-night.json` file. It has muted file-explorer text and git colors, crisp gutter bars, clean borderless file selection, the active tab matched to the editor, and a pure white `#ffffff` cursor.
+[Zed](https://zed.dev) port of my Tokyo Night Custom theme for VS Code ([tokyo-night-custom-theme](https://github.com/dallasgere/tokyo-night-custom-theme)), in **Unbordered** and **Bordered** variants packaged in a single `themes/tokyo-night.json` file. It has muted file-explorer text and git colors, crisp gutter bars, clean borderless file selection, a floating elevated active tab (editor and bottom panel), and a pure white `#ffffff` cursor.
 
 ## Variants
 

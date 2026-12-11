@@ -5,7 +5,7 @@ Usage: python3 scripts/build.py
 
 Ported from tokyo-night-custom-theme for VS Code: #1a1b26 editor / #16161e shell,
 muted sidebar text, muted git decoration colors with crisp gutter bars,
-active tab matched to the editor, clean borderless file selection,
+floating elevated active tab, clean borderless file selection,
 and a pure white (#ffffff) primary cursor.
 """
 
@@ -225,7 +225,7 @@ def build_style(bordered):
         "toolbar.background": editor_bg,
         "tab_bar.background": shell_bg,
         "tab.inactive_background": shell_bg,
-        "tab.active_background": editor_bg if bordered else elevated,
+        "tab.active_background": elevated,
         "search.match_background": "#3d59a166",
         "search.active_match_background": "#3d59a1aa",
         "panel.background": shell_bg,

@@ -613,7 +613,7 @@
         "toolbar.background": "#1a1b26",
         "tab_bar.background": "#16161e",
         "tab.inactive_background": "#16161e",
-        "tab.active_background": "#1a1b26",
+        "tab.active_background": "#222535",
         "search.match_background": "#3d59a166",
         "search.active_match_background": "#3d59a1aa",
         "panel.background": "#16161e",
