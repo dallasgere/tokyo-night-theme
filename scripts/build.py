@@ -53,7 +53,7 @@ PAL = {
     "comment": "#697297",
     "comment_doc": "#747ea9",
     "ghost": "#7580af",         # inlay hints / ghost text
-    "ui_text": "#a0a7c9",       # muted file explorer / UI text
+    "ui_text": "#a7aed0",       # muted file explorer / UI text
     "ui_muted": "#898daa",
     "ui_disabled": "#616681",
     "line_number": "#4f546f",
@@ -62,11 +62,11 @@ PAL = {
 
 # Muted gitDecoration colors (file explorer / status) + crisp gutter bars.
 GIT = {
-    "added": "#759753",
-    "modified": "#a38152",
-    "deleted": "#b3596c",
-    "conflict": "#b9754f",
-    "ignored": "#68719d",
+    "added": "#8aad68",
+    "modified": "#bf9c6c",
+    "deleted": "#e58698",
+    "conflict": "#d8926b",
+    "ignored": "#727ca8",
     "gutter_added": "#93c065",
     "gutter_modified": "#7297e6",
     "gutter_deleted": "#e56f86",
