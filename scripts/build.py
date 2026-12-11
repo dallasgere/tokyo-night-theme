@@ -53,7 +53,7 @@ PAL = {
     "comment": "#697297",
     "comment_doc": "#747ea9",
     "ghost": "#7580af",         # inlay hints / ghost text
-    "ui_text": "#a7aed0",       # muted file explorer / UI text
+    "ui_text": "#a0a7c9",       # muted file explorer / UI text
     "ui_muted": "#898daa",
     "ui_disabled": "#616681",
     "line_number": "#4f546f",
@@ -62,11 +62,11 @@ PAL = {
 
 # Muted gitDecoration colors (file explorer / status) + crisp gutter bars.
 GIT = {
-    "added": "#8aad68",
-    "modified": "#bf9c6c",
-    "deleted": "#e58698",
-    "conflict": "#d8926b",
-    "ignored": "#727ca8",
+    "added": "#759753",
+    "modified": "#a38152",
+    "deleted": "#b3596c",
+    "conflict": "#b9754f",
+    "ignored": "#565f89",
     "gutter_added": "#93c065",
     "gutter_modified": "#7297e6",
     "gutter_deleted": "#e56f86",
@@ -86,10 +86,10 @@ BASE = {
     "border": "#1a1a25",
     # Translucent so popover/picker separators read lighter than #222535, not as dark gouges.
     "border_variant": "#c0caf50c",
-    "wrap": "#313242",
-    "wrap_active": "#4f546f",
-    "indent": "#313242",
-    "indent_active": "#4f546f",
+    "wrap": "#232433",
+    "wrap_active": "#363b54",
+    "indent": "#232433",
+    "indent_active": "#363b54",
     "panel_indent": "#2b2b3b",         # explorer guides stay minimal
     "panel_indent_active": "#363b54",
     "subheader": "#2e303f",
@@ -97,75 +97,68 @@ BASE = {
 
 
 def build_syntax():
-    # Token -> color mapping follows folke/tokyonight.nvim (groups/treesitter.lua),
-    # using this theme's palette.
     p = PAL
-    type_builtin = "#3bafc7"                         # @type.builtin (blue1 dimmed, lifted for bright rooms)
-    interface = blend(p["aqua_lib"], 0.7, p["white"])  # @lsp.type.interface
     groups = [
         (tok(p["comment"], "italic"), ("comment",)),
         (tok(p["comment_doc"], "italic"), ("comment.doc",)),
         (tok(p["ghost"]), ("hint", "predictive")),
-        # String: green; docs yellow, escapes magenta, regex blue6
+        # Green: strings & symbols
         (tok(p["green"]), (
-            "string", "string.special", "string.special.symbol", "selector",
-            "diff.plus", "text.literal",
+            "string", "string.doc", "string.special.symbol", "selector", "diff.plus",
         )),
-        (tok(p["yellow"]), ("string.doc",)),
-        (tok(p["magenta"]), ("string.escape",)),
+        (tok(p["cyan"]), ("string.special",)),
         (tok(p["regex"]), ("string.regex",)),
-        # Constant / Number / Boolean: orange
-        (tok(p["orange"]), ("number", "boolean", "constant", "variant")),
-        # Special: builtin constants (null, undefined, nil) & builtin functions -> blue1
-        (tok(p["aqua_lib"]), ("constant.builtin", "function.builtin")),
-        # @keyword: purple italic (also return, await, modifiers, const/let)
-        (tok(p["purple"], "italic"), (
-            "keyword", "keyword.type", "keyword.return", "keyword.coroutine",
-            "keyword.declaration", "keyword.storage", "keyword.modifier",
+        (tok(p["sky"]), ("string.escape",)),
+        # Orange: numbers, booleans, constants, null/undefined, enum members
+        (tok(p["orange"]), (
+            "number", "boolean", "constant", "constant.builtin", "variant",
         )),
-        # @keyword.function, Conditional, Repeat, Exception, @constructor: magenta
+        # Magenta: keywords (storage.type), attributes, TS `constructor` (storage.type)
         (tok(p["magenta"]), (
-            "keyword.function", "keyword.conditional", "keyword.repeat",
-            "keyword.exception", "keyword.control", "constructor", "selector.pseudo",
+            "keyword", "keyword.conditional", "keyword.repeat", "keyword.type",
+            "keyword.function", "keyword.control", "constructor",
+            "attribute", "selector.pseudo", "text.literal",
         )),
-        # @keyword.operator / @operator / delimiters: blue5
-        (tok(p["sky"]), (
-            "keyword.operator", "operator", "punctuation", "punctuation.delimiter",
-            "punctuation.special", "punctuation.markup",
+        # Italic magenta: control-flow keywords (return, await, throw)
+        (tok(p["magenta"], "italic"), (
+            "keyword.return", "keyword.coroutine", "keyword.exception",
         )),
-        # Include / PreProc / @module / @attribute: cyan
+        # Italic purple: const / let / var and storage modifiers (meta.var.expr storage.type, storage.modifier)
+        (tok(p["purple"], "italic"), ("keyword.declaration", "keyword.storage", "keyword.modifier")),
+        # Sky: word operators (keyword.operator: new, typeof, instanceof, as, regex flags)
+        (tok(p["sky"]), ("keyword.operator",)),
+        # Cyan: import / export / from, object property access (variable.other.property)
         (tok(p["cyan"]), (
-            "keyword.import", "keyword.export", "keyword.directive", "preproc",
-            "namespace", "attribute",
+            "keyword.import", "keyword.export", "label", "property", "variable.member",
         )),
-        # @label: blue
-        (tok(p["blue"]), ("label",)),
-        # @property / @variable.member: green1
-        (tok(p["teal"]), ("property", "variable.member", "property.json_key")),
-        # Function: blue
+        # Blue: functions & methods
         (tok(p["blue"]), (
             "function", "function.definition", "function.method", "function.call",
-            "function.method.call", "function.special",
+            "function.method.call", "function.special", "property.json_key",
         )),
-        # Type: blue1; builtin types dimmed; interfaces blended toward fg
-        (tok(p["aqua_lib"]), ("type", "type.class", "type.parameter", "enum")),
-        (tok(interface), ("type.interface",)),
-        (tok(type_builtin), ("type.builtin",)),
-        # @punctuation.bracket: fg_dark
-        (tok(p["fg"]), ("punctuation.bracket",)),
-        # @markup.list: blue5; links teal
-        (tok(p["sky"]), ("punctuation.list_marker",)),
-        (tok(p["teal"]), ("link_text", "link_uri")),
-        # Tags / `this` / `self`: red
+        # White: class / interface / type names (entity.name -> #c0caf5)
+        (tok(p["white"]), (
+            "type", "type.class", "type.interface", "type.parameter", "enum",
+        )),
+        # Aqua: primitive types, support functions, namespaces (support.type, support.function, entity.name.namespace)
+        (tok(p["aqua"]), ("type.builtin", "function.builtin", "namespace")),
+        # Sky: operators & punctuation (incl. TS type annotation `:` and `|`)
+        (tok(p["sky"]), (
+            "operator", "punctuation", "punctuation.delimiter", "punctuation.markup",
+            "punctuation.special",
+        )),
+        (tok(p["bracket"]), ("punctuation.bracket", "punctuation.list_marker")),
+        # Teal: links, preprocessor
+        (tok(p["teal"]), ("link_text", "link_uri", "preproc", "keyword.directive")),
+        # Red: tags, `this` / `self`
         (tok(p["red"]), ("tag", "tag.doctype", "variable.special", "diff.minus")),
-        # @variable.parameter: yellow
+        # Yellow: parameters
         (tok(p["yellow"]), ("variable.parameter",)),
-        # @variable: fg
+        # White: variables, namespaces, embedded
         (tok(p["white"]), ("variable", "embedded", "primary")),
         (tok(p["white"], "italic"), ("emphasis",)),
         (tok(p["white"], "normal", 700), ("emphasis.strong",)),
-        # Title: blue bold
-        (tok(p["blue"], "normal", 700), ("title",)),
+        (tok(p["sky"], "normal", 700), ("title",)),
     ]
     syntax = {}
     for entry, keys in groups:
