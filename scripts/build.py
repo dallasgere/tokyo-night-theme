@@ -35,22 +35,15 @@ PAL = {
     "fg": "#a9b1d6",            # editor / UI foreground
     "white": "#c0caf5",         # variables, emphasis
     "blue": "#7aa2f7",          # functions
-    "cyan": "#7dcfff",          # imports, properties, interpolation
-    "sky": "#89ddff",           # operators, punctuation, escapes
-    "bracket": "#9abdf5",       # block punctuation
-    "teal": "#73daca",          # object keys, links, preprocessor
-    "aqua": "#0db9d7",          # classes, support types
-    "aqua_lib": "#2ac3de",      # default-library builtins
-    "regex": "#b4f9f8",
+    "cyan": "#7dcfff",          # types
+    "denim": "#559de0",         # operators
+    "punctuation": "#9aa5ce",
+    "teal": "#73daca",          # properties and keys
     "green": "#9ece6a",         # strings
-    "orange": "#ff9e64",        # numbers, booleans, constants
-    "yellow": "#e0af68",        # parameters, warnings
-    "magenta": "#bb9af7",       # keywords
-    "purple": "#a988e5",        # storage modifiers
-    "red": "#f7768e",
-    "tag_component": "#ec667d",  # enkia #de5971, lifted
-    "tag_punct": "#d253ad",      # enkia #ba3c97, lifted
-    "jsx_text": "#9aa5ce",           # tags, `this`
+    "orange": "#ff9e64",        # literal values and escapes
+    "yellow": "#e0af68",        # this / self, warnings
+    "magenta": "#bb9af7",       # declarations and control flow
+    "red": "#f7768e",           # exception keywords and markup tags
     "error": "#db4b4b",
     "info": "#0da0ba",
     "comment": "#697297",
@@ -105,69 +98,46 @@ def build_syntax():
         (tok(p["comment"]), ("comment",)),
         (tok(p["comment_doc"]), ("comment.doc",)),
         (tok(p["ghost"]), ("hint", "predictive")),
-        # Green: strings & symbols
         (tok(p["green"]), (
-            "string", "string.special.symbol", "selector", "diff.plus",
+            "string", "string.regex", "string.special", "string.special.symbol", "text.literal",
         )),
-        # Docstrings use the comment color (enkia: string.quoted.docstring)
         (tok(p["comment"]), ("string.doc",)),
-        (tok(p["cyan"]), ("string.special",)),
-        (tok(p["regex"]), ("string.regex",)),
-        (tok(p["sky"]), ("string.escape",)),
-        # Orange: numbers, booleans, constants, null/undefined, enum members
         (tok(p["orange"]), (
-            "number", "boolean", "constant", "constant.builtin", "variant",
+            "number", "boolean", "constant", "constant.builtin", "variant", "string.escape",
         )),
-        # Magenta: keywords (storage.type), attributes, TS `constructor` (storage.type)
+        # TypeScript captures new and typeof as plain keyword.
+        (tok(p["denim"]), ("keyword", "keyword.operator", "operator")),
         (tok(p["magenta"]), (
-            "keyword", "keyword.conditional", "keyword.repeat", "keyword.type",
-            "keyword.function", "keyword.control", "constructor",
-            "attribute", "selector.pseudo", "text.literal",
+            "keyword.conditional", "keyword.repeat", "keyword.type", "keyword.function",
+            "keyword.control", "keyword.return", "keyword.coroutine", "keyword.declaration",
+            "keyword.storage", "keyword.modifier", "keyword.import", "keyword.export",
+            "keyword.directive", "preproc", "constructor", "selector.pseudo",
         )),
-        # Magenta: control-flow keywords (return, await, throw)
-        (tok(p["magenta"]), (
-            "keyword.return", "keyword.coroutine", "keyword.exception",
+        (tok(p["red"]), ("keyword.exception", "tag", "tag.component.jsx", "tag.doctype")),
+        (tok(p["teal"]), (
+            "attribute", "label", "property", "property.json_key", "variable.member",
         )),
-        # Purple: const / let / var and storage modifiers (meta.var.expr storage.type, storage.modifier)
-        (tok(p["purple"]), ("keyword.declaration", "keyword.storage", "keyword.modifier")),
-        # Sky: word operators (keyword.operator: new, typeof, instanceof, as, regex flags)
-        (tok(p["sky"]), ("keyword.operator",)),
-        # Cyan: import / export / from, object property access (variable.other.property)
-        (tok(p["cyan"]), (
-            "keyword.import", "keyword.export", "label", "property", "variable.member",
-        )),
-        # Blue: functions & methods
         (tok(p["blue"]), (
             "function", "function.definition", "function.method", "function.call",
-            "function.method.call", "function.special", "property.json_key",
+            "function.method.call", "function.special", "function.builtin",
+            "selector", "link_text", "link_uri",
         )),
-        # White: class / interface / type names (entity.name -> #c0caf5)
-        (tok(p["white"]), (
-            "type", "type.class", "type.interface", "type.parameter", "enum",
+        (tok(p["cyan"]), (
+            "type", "type.class", "type.interface", "type.parameter", "type.builtin", "enum",
         )),
-        # Aqua: primitive types, support functions, namespaces (support.type, support.function, entity.name.namespace)
-        (tok(p["aqua"]), ("type.builtin", "function.builtin", "namespace")),
-        # Sky: operators & punctuation (incl. TS type annotation `:` and `|`)
-        (tok(p["sky"]), (
-            "operator", "punctuation", "punctuation.delimiter", "punctuation.markup",
-            "punctuation.special",
+        (tok(p["fg"]), ("namespace",)),
+        # TypeScript shares punctuation.special between type colons and interpolation.
+        (tok(p["punctuation"]), (
+            "punctuation", "punctuation.delimiter", "punctuation.markup", "punctuation.special",
+            "punctuation.bracket", "punctuation.bracket.jsx", "punctuation.list_marker",
         )),
-        (tok(p["bracket"]), ("punctuation.bracket", "punctuation.list_marker")),
-        # Teal: links, preprocessor
-        (tok(p["teal"]), ("link_text", "link_uri", "preproc", "keyword.directive")),
-        # Red: tags, `this` / `self`
-        (tok(p["red"]), ("tag", "tag.doctype", "variable.special", "diff.minus")),
-        # JSX: component tags (support.class.component), tag brackets, child text (meta.jsx.children)
-        (tok(p["tag_component"]), ("tag.component.jsx",)),
-        (tok(p["tag_punct"]), ("punctuation.bracket.jsx",)),
-        (tok(p["jsx_text"]), ("text.jsx",)),
-        # Yellow: parameters
-        (tok(p["yellow"]), ("variable.parameter",)),
-        # White: variables, namespaces, embedded
-        (tok(p["white"]), ("variable", "embedded", "primary")),
+        (tok(p["yellow"]), ("variable.special",)),
+        (tok(p["white"]), ("variable", "variable.parameter", "embedded", "primary", "text.jsx")),
+        (tok("#449dab"), ("diff.plus",)),
+        (tok("#c0777e"), ("diff.minus",)),
         (tok(p["white"], "italic"), ("emphasis",)),
         (tok(p["white"], "normal", 700), ("emphasis.strong",)),
-        (tok(p["sky"], "normal", 700), ("title",)),
+        (tok(p["blue"], "normal", 700), ("title",)),
     ]
     syntax = {}
     for entry, keys in groups:
@@ -275,7 +245,7 @@ def build_style(bordered):
         "editor.document_highlight.read_background": "#515c7e44",
         "editor.document_highlight.write_background": "#515c7e55",
         "editor.document_highlight.bracket_background": "#7aa2f722",
-        "link_text.hover": pal["cyan"],
+        "link_text.hover": pal["blue"],
         "terminal.background": shell_bg,
         "terminal.foreground": pal["fg"],
         "terminal.ansi.background": shell_bg,
@@ -334,7 +304,7 @@ def build_style(bordered):
             {"cursor": pal["red"], "background": pal["red"], "selection": pal["red"] + "3d"},
         ],
         # Rainbow bracket colors from editorBracketHighlight.
-        "accents": ["#698cd6", "#68b3de", "#a78bda", "#25aac2", "#80a856", "#c49a5a"],
+        "accents": [pal["blue"], pal["cyan"], pal["magenta"]] * 2,
         "syntax": build_syntax(),
     }
 
