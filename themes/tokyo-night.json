@@ -439,6 +439,11 @@
             "font_style": "normal",
             "font_weight": 400
           },
+          "punctuation.bracket.jsx": {
+            "color": "#d253ad",
+            "font_style": "normal",
+            "font_weight": 400
+          },
           "punctuation.delimiter": {
             "color": "#89ddff",
             "font_style": "normal",
@@ -475,7 +480,7 @@
             "font_weight": 400
           },
           "string.doc": {
-            "color": "#9ece6a",
+            "color": "#697297",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -504,8 +509,18 @@
             "font_style": "normal",
             "font_weight": 400
           },
+          "tag.component.jsx": {
+            "color": "#ec667d",
+            "font_style": "normal",
+            "font_weight": 400
+          },
           "tag.doctype": {
             "color": "#f7768e",
+            "font_style": "normal",
+            "font_weight": 400
+          },
+          "text.jsx": {
+            "color": "#9aa5ce",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -1008,6 +1023,11 @@
             "font_style": "normal",
             "font_weight": 400
           },
+          "punctuation.bracket.jsx": {
+            "color": "#d253ad",
+            "font_style": "normal",
+            "font_weight": 400
+          },
           "punctuation.delimiter": {
             "color": "#89ddff",
             "font_style": "normal",
@@ -1044,7 +1064,7 @@
             "font_weight": 400
           },
           "string.doc": {
-            "color": "#9ece6a",
+            "color": "#697297",
             "font_style": "normal",
             "font_weight": 400
           },
@@ -1073,8 +1093,18 @@
             "font_style": "normal",
             "font_weight": 400
           },
+          "tag.component.jsx": {
+            "color": "#ec667d",
+            "font_style": "normal",
+            "font_weight": 400
+          },
           "tag.doctype": {
             "color": "#f7768e",
+            "font_style": "normal",
+            "font_weight": 400
+          },
+          "text.jsx": {
+            "color": "#9aa5ce",
             "font_style": "normal",
             "font_weight": 400
           },

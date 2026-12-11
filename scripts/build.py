@@ -47,7 +47,10 @@ PAL = {
     "yellow": "#e0af68",        # parameters, warnings
     "magenta": "#bb9af7",       # keywords
     "purple": "#a988e5",        # storage modifiers
-    "red": "#f7768e",           # tags, `this`
+    "red": "#f7768e",
+    "tag_component": "#ec667d",  # enkia #de5971, lifted
+    "tag_punct": "#d253ad",      # enkia #ba3c97, lifted
+    "jsx_text": "#9aa5ce",           # tags, `this`
     "error": "#db4b4b",
     "info": "#0da0ba",
     "comment": "#697297",
@@ -104,8 +107,10 @@ def build_syntax():
         (tok(p["ghost"]), ("hint", "predictive")),
         # Green: strings & symbols
         (tok(p["green"]), (
-            "string", "string.doc", "string.special.symbol", "selector", "diff.plus",
+            "string", "string.special.symbol", "selector", "diff.plus",
         )),
+        # Docstrings use the comment color (enkia: string.quoted.docstring)
+        (tok(p["comment"]), ("string.doc",)),
         (tok(p["cyan"]), ("string.special",)),
         (tok(p["regex"]), ("string.regex",)),
         (tok(p["sky"]), ("string.escape",)),
@@ -152,6 +157,10 @@ def build_syntax():
         (tok(p["teal"]), ("link_text", "link_uri", "preproc", "keyword.directive")),
         # Red: tags, `this` / `self`
         (tok(p["red"]), ("tag", "tag.doctype", "variable.special", "diff.minus")),
+        # JSX: component tags (support.class.component), tag brackets, child text (meta.jsx.children)
+        (tok(p["tag_component"]), ("tag.component.jsx",)),
+        (tok(p["tag_punct"]), ("punctuation.bracket.jsx",)),
+        (tok(p["jsx_text"]), ("text.jsx",)),
         # Yellow: parameters
         (tok(p["yellow"]), ("variable.parameter",)),
         # White: variables, namespaces, embedded
