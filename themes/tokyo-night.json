@@ -201,12 +201,12 @@
           },
           "comment": {
             "color": "#697297",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#747ea9",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
@@ -311,12 +311,12 @@
           },
           "keyword.coroutine": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.declaration": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.directive": {
@@ -326,7 +326,7 @@
           },
           "keyword.exception": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.export": {
@@ -346,7 +346,7 @@
           },
           "keyword.modifier": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.operator": {
@@ -361,12 +361,12 @@
           },
           "keyword.return": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.storage": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.type": {
@@ -770,12 +770,12 @@
           },
           "comment": {
             "color": "#697297",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#747ea9",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
@@ -880,12 +880,12 @@
           },
           "keyword.coroutine": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.declaration": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.directive": {
@@ -895,7 +895,7 @@
           },
           "keyword.exception": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.export": {
@@ -915,7 +915,7 @@
           },
           "keyword.modifier": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.operator": {
@@ -930,12 +930,12 @@
           },
           "keyword.return": {
             "color": "#bb9af7",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.storage": {
             "color": "#a988e5",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "keyword.type": {

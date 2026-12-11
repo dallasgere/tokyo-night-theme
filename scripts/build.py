@@ -99,8 +99,8 @@ BASE = {
 def build_syntax():
     p = PAL
     groups = [
-        (tok(p["comment"], "italic"), ("comment",)),
-        (tok(p["comment_doc"], "italic"), ("comment.doc",)),
+        (tok(p["comment"]), ("comment",)),
+        (tok(p["comment_doc"]), ("comment.doc",)),
         (tok(p["ghost"]), ("hint", "predictive")),
         # Green: strings & symbols
         (tok(p["green"]), (
@@ -119,12 +119,12 @@ def build_syntax():
             "keyword.function", "keyword.control", "constructor",
             "attribute", "selector.pseudo", "text.literal",
         )),
-        # Italic magenta: control-flow keywords (return, await, throw)
-        (tok(p["magenta"], "italic"), (
+        # Magenta: control-flow keywords (return, await, throw)
+        (tok(p["magenta"]), (
             "keyword.return", "keyword.coroutine", "keyword.exception",
         )),
-        # Italic purple: const / let / var and storage modifiers (meta.var.expr storage.type, storage.modifier)
-        (tok(p["purple"], "italic"), ("keyword.declaration", "keyword.storage", "keyword.modifier")),
+        # Purple: const / let / var and storage modifiers (meta.var.expr storage.type, storage.modifier)
+        (tok(p["purple"]), ("keyword.declaration", "keyword.storage", "keyword.modifier")),
         # Sky: word operators (keyword.operator: new, typeof, instanceof, as, regex flags)
         (tok(p["sky"]), ("keyword.operator",)),
         # Cyan: import / export / from, object property access (variable.other.property)
