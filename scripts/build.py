@@ -79,10 +79,13 @@ BASE = {
     "elevated": "#222535",
     "line": "#1e202e",
     "selection": "#515c7e4d",
-    "hover": "#1f212c",
-    "selected": "#282b3b",
+    # Translucent overlays so hover/selection lighten both the shell and
+    # elevated popovers (an opaque #1f212c read darker than #222535 popovers).
+    "hover": "#c0caf50f",
+    "selected": "#c0caf51a",
     "border": "#1a1a25",
-    "border_variant": "#1a1a25",
+    # Translucent so popover/picker separators read lighter than #222535, not as dark gouges.
+    "border_variant": "#c0caf50c",
     "wrap": "#232433",
     "wrap_active": "#363b54",
     "indent": "#232433",
