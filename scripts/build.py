@@ -46,18 +46,18 @@ PAL = {
     "orange": "#ff9e64",        # numbers, booleans, constants
     "yellow": "#e0af68",        # parameters, warnings
     "magenta": "#bb9af7",       # keywords
-    "purple": "#9d7cd8",        # storage modifiers
+    "purple": "#a988e5",        # storage modifiers
     "red": "#f7768e",           # tags, `this`
     "error": "#db4b4b",
     "info": "#0da0ba",
-    "comment": "#51597d",
-    "comment_doc": "#5a638c",
-    "ghost": "#646e9c",         # inlay hints / ghost text
-    "ui_text": "#9097b8",       # muted file explorer / UI text
-    "ui_muted": "#787c99",
-    "ui_disabled": "#515670",
-    "line_number": "#363b54",
-    "line_number_active": "#787c99",
+    "comment": "#697297",
+    "comment_doc": "#747ea9",
+    "ghost": "#7580af",         # inlay hints / ghost text
+    "ui_text": "#a0a7c9",       # muted file explorer / UI text
+    "ui_muted": "#898daa",
+    "ui_disabled": "#616681",
+    "line_number": "#4f546f",
+    "line_number_active": "#898daa",
 }
 
 # Muted gitDecoration colors (file explorer / status) + crisp gutter bars.
@@ -66,7 +66,7 @@ GIT = {
     "modified": "#a38152",
     "deleted": "#b3596c",
     "conflict": "#b9754f",
-    "ignored": "#565f89",
+    "ignored": "#68719d",
     "gutter_added": "#93c065",
     "gutter_modified": "#7297e6",
     "gutter_deleted": "#e56f86",
@@ -86,11 +86,11 @@ BASE = {
     "border": "#1a1a25",
     # Translucent so popover/picker separators read lighter than #222535, not as dark gouges.
     "border_variant": "#c0caf50c",
-    "wrap": "#232433",
-    "wrap_active": "#363b54",
-    "indent": "#232433",
-    "indent_active": "#363b54",
-    "panel_indent": "#2b2b3b",
+    "wrap": "#313242",
+    "wrap_active": "#4f546f",
+    "indent": "#313242",
+    "indent_active": "#4f546f",
+    "panel_indent": "#373747",
     "subheader": "#2e303f",
 }
 
@@ -99,8 +99,7 @@ def build_syntax():
     # Token -> color mapping follows folke/tokyonight.nvim (groups/treesitter.lua),
     # using this theme's palette.
     p = PAL
-    bg = BASE["editor"]
-    type_builtin = blend(p["aqua_lib"], 0.8, bg)      # @type.builtin
+    type_builtin = "#3bafc7"                         # @type.builtin (blue1 dimmed, lifted for bright rooms)
     interface = blend(p["aqua_lib"], 0.7, p["white"])  # @lsp.type.interface
     groups = [
         (tok(p["comment"], "italic"), ("comment",)),
@@ -279,8 +278,8 @@ def build_style(bordered):
         "terminal.ansi.background": shell_bg,
         "terminal.bright_foreground": pal["white"],
         "terminal.dim_foreground": pal["ui_muted"],
-        "terminal.ansi.black": "#363b54",
-        "terminal.ansi.bright_black": "#363b54",
+        "terminal.ansi.black": "#4f546f",
+        "terminal.ansi.bright_black": "#4f546f",
         "terminal.ansi.red": pal["red"],
         "terminal.ansi.bright_red": pal["red"],
         "terminal.ansi.green": pal["teal"],
@@ -293,7 +292,7 @@ def build_style(bordered):
         "terminal.ansi.bright_magenta": pal["magenta"],
         "terminal.ansi.cyan": pal["cyan"],
         "terminal.ansi.bright_cyan": pal["cyan"],
-        "terminal.ansi.white": "#787c99",
+        "terminal.ansi.white": "#898daa",
         "terminal.ansi.bright_white": "#acb0d0",
         **{
             f"{name}{suffix}": c + (a or "")
@@ -332,7 +331,7 @@ def build_style(bordered):
             {"cursor": pal["red"], "background": pal["red"], "selection": pal["red"] + "3d"},
         ],
         # Rainbow bracket colors from editorBracketHighlight.
-        "accents": ["#698cd6", "#68b3de", "#9a7ecc", "#25aac2", "#80a856", "#c49a5a"],
+        "accents": ["#698cd6", "#68b3de", "#a78bda", "#25aac2", "#80a856", "#c49a5a"],
         "syntax": build_syntax(),
     }
 
